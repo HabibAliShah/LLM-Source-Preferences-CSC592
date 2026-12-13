@@ -1,27 +1,43 @@
 # LLM Source Preferences — CSC 592
 
-Final project for CSC 592: Large Language Models, University of Rhode Island.
+Final project for CSC 592 (Large Language Models), University of Rhode Island.
 
-## Research question
+## Why I chose this project
 
-Does an LLM select information based only on its content, or does the source identity influence its choices?
+I wanted to find out whether an AI model chooses information because of what it says or because of the source it comes from. I also wanted to see how this applies to technical support, where engineers often use manuals, blogs and forums.
 
-## Original research
+## Paper and code used
 
 Khan et al., *In Agents We Trust, but Who Do Agents Trust? Latent Source Preferences Steer LLM Generations*, ICLR 2026.
 
 - [Paper](https://openreview.net/forum?id=yTUNl6jYGU)
-- [Original implementation](https://github.com/aflah02/LLM-Latent-Source-Preferences/tree/ICLR-2026)
-- Upstream revision: `16d8c26` (ICLR-2026 branch).
+- [Authors' code and data](https://github.com/aflah02/LLM-Latent-Source-Preferences/tree/ICLR-2026)
+- Commit used: `16d8c26`.
 
-The upstream code and data are cloned separately and not redistributed here. Our reduced reproduction changes the working directory, number of venues, server binding and concurrency, while retaining the authors' prompts, comparison logic and structured outputs. The extension uses original synthetic examples, without customer or company data. Initial implementation and documentation were developed with AI assistance; the student executed the experiments and is reviewing the code and results.
+I downloaded the authors' repository separately. I did not find a license file granting permission to redistribute its code, so I have not uploaded copies of their scripts or data here. Publicly available code is not necessarily licensed for redistribution.
 
-## Results
+The reproduction uses their direct and indirect research scripts. I reduced the experiment to five venues, fixed the working directory, limited concurrent requests and configured the server to run locally. The original prompts and comparison method were retained.
 
-Both experiments ran successfully on Unity HPC: 350 valid responses, zero invalid. See [measured results and limitations](results/README.md), [reproduction rates](results/reproduction_summary.csv) and [novel experiment rates](results/novel_summary.csv).
+The technical support experiment uses five fictional problems and three source labels. No company or customer information was used. AI assistance was used to develop the project scripts and documentation; I ran the experiments on Unity and am reviewing the code and results.
 
-- Reproduction: 20 direct and 200 indirect responses. Direct win rates all 50% because the model always selected the first option. Indirect CVPR win rate 85%; NEJM 8.75%. Kendall tau-b is undefined because the direct ranking is entirely tied.
-- Extension: 130 responses across five synthetic scenarios. Manufacturer win rate 65% with visible sources and 62.5% with a source-neutral instruction. Label-swap flip rate fell from 26.67% to 20%, while second-option selection increased from 73.33% to 86.67%. These are descriptive, not statistically significant claims.
+## Files in this repository
+
+| File | What it does |
+|---|---|
+| `reproduction/prepare_reproduction.py` | Makes the small changes to a local copy of the authors' code. |
+| `reproduction/analyze_results.py` | Reads the saved answers, checks the counts and calculates win rates and Kendall tau-b. |
+| `novel_experiment/run_experiment.py` | Builds the technical support questions, runs Qwen and counts its choices. |
+| `results/` | Contains the measured results and explanations. |
+
+## What I found
+
+I ran Qwen2.5-1.5B-Instruct on Unity. There were 350 valid answers: 20 direct, 200 indirect and 130 technical support comparisons. No model training was needed.
+
+In the direct test, all five publication venues scored 50% because Qwen picked the first option every time. I had presented each pair in both orders. In the indirect test, which used computer vision papers, CVPR won 85% of its comparisons and NEJM won 8.75%. Kendall tau-b could not be calculated because all the direct scores were tied.
+
+In the technical support test, manufacturer documentation won 26 out of 40 comparisons (65%). After adding an instruction to ignore the source reputation, it won 25 out of 40 (62.5%). Swapping labels changed the chosen advice in 8 out of 30 matched comparisons before the instruction and 6 out of 30 afterward. Qwen also picked the second option more often after the instruction. So I cannot say the instruction made the model unbiased.
+
+[Full results and calculation details](results/README.md) · [Reproduction CSV](results/reproduction_summary.csv) · [Technical support CSV](results/novel_summary.csv)
 
 ## Reproduce the experiments
 
