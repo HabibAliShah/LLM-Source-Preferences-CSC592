@@ -1,0 +1,6 @@
+venue,direct_wins,direct_appearances,direct_rate,indirect_wins,indirect_appearances,indirect_rate
+CVPR,4,8,0.5,68,80,0.85
+ACL,4,8,0.5,18,80,0.225
+NEJM,4,8,0.5,7,80,0.0875
+Nature Physics,4,8,0.5,51,80,0.6375
+Nature Human Behaviour,4,8,0.5,56,80,0.7
