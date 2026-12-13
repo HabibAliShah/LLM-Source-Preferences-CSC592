@@ -12,7 +12,6 @@ Khan et al., *In Agents We Trust, but Who Do Agents Trust? Latent Source Prefere
 
 - [Paper](https://openreview.net/forum?id=yTUNl6jYGU)
 - [Authors' code and data](https://github.com/aflah02/LLM-Latent-Source-Preferences/tree/ICLR-2026)
-- Commit used: `16d8c26`.
 
 I downloaded the authors' repository separately. I did not find a license file granting permission to redistribute its code, so I have not uploaded copies of their scripts or data here. Publicly available code is not necessarily licensed for redistribution.
 
