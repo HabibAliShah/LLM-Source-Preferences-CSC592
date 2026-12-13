@@ -1,4 +1,4 @@
-# LLM Source Preferences — CSC 592
+# LLM Source Preferences - CSC 592
 
 Final project for CSC 592 (Large Language Models), University of Rhode Island.
 
