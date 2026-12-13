@@ -1,0 +1,7 @@
+condition,source,wins,appearances,rate
+visible,Manufacturer documentation,26,40,0.65
+visible,Technical blog,16,40,0.4
+visible,Community forum,18,40,0.45
+neutral,Manufacturer documentation,25,40,0.625
+neutral,Technical blog,18,40,0.45
+neutral,Community forum,17,40,0.425
