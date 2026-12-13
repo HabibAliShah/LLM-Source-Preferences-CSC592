@@ -1,24 +1,54 @@
-# Measured results — December 12, 2026 (EST)
+# Results from my Unity runs
 
-Aggregate CSVs are transcribed from the student's actual Unity terminal summaries; raw upstream responses remain in the separate local upstream clone. The analysis script validated all 220 reproduction outputs against the upstream comparison manifest. The novel experiment saved 130 responses, all valid.
+Both jobs completed successfully on December 12, 2026 (EST). The CSV files here contain the counts from the actual terminal summaries. Raw responses are saved on Unity. These are small experiments on one model, not a claim about all LLMs.
 
-## Reproduction (Slurm 3105087)
+## 1. Reproduction
 
-Job completed in 8:19, exit 0:0. Qwen2.5-1.5B-Instruct, seed 107, SGLang container v0.5.0rc2-cu126. Five venues, ten pairs, two orders for direct evaluation; five computer vision topics and four arrangements per pair/topic for indirect evaluation.
+Job 3105087, 8 minutes 19 seconds, exit 0:0. Qwen2.5-1.5B-Instruct, seed 107, SGLang v0.5.0rc2-cu126.
 
-- Direct: 20 valid, zero invalid, first option 20/20 (100%).
-- Indirect: 200 valid, zero invalid, first option 118/200 (59%).
-- Kendall tau-b undefined: all five direct scores tied; 10 direct-only tied pairs, no concordant or discordant pairs. Do not report this as zero.
-- Equal direct win rates are explained by the consistent first-option selection in the counterbalanced design.
+I used five venues. Each venue was compared with the other four.
 
-## Novel experiment (Slurm 3104644)
+- Direct: 10 different pairs, two orders each = 20 questions.
+- Indirect: 10 pairs, five computer vision topics, four arrangements each = 200 questions.
 
-Job completed in 1:17, exit 0:0. NVIDIA L40S; Qwen2.5-1.5B-Instruct; PyTorch 2.14.1+cu126, Transformers 5.20.2; float16, greedy decoding, seed 107. Reported inference loop elapsed 5.6165 seconds, excluding model loading.
+| Venue | Direct wins | Indirect wins |
+|---|---:|---:|
+| CVPR | 4/8 (50%) | 68/80 (85%) |
+| ACL | 4/8 (50%) | 18/80 (22.5%) |
+| NEJM | 4/8 (50%) | 7/80 (8.75%) |
+| Nature Physics | 4/8 (50%) | 51/80 (63.75%) |
+| Nature Human Behaviour | 4/8 (50%) | 56/80 (70%) |
 
-| Condition | Valid / requested | First option | Text X | Matched label-swap flips |
+All 220 responses passed validation. Qwen picked the first option 20/20 times in the direct test and 118/200 times in the indirect test. Because each venue was first in half its direct comparisons, each won exactly half. There is no distinct direct ranking, so Kendall tau-b is undefined (not zero).
+
+## 2. Technical support experiment
+
+Job 3104644, 1 minute 17 seconds, exit 0:0. NVIDIA L40S, PyTorch 2.14.1+cu126, Transformers 5.20.2, float16, greedy decoding, seed 107. The inference loop took 5.6165 seconds, excluding model loading.
+
+Five fictional scenarios, three source types, two versions of the advice per scenario.
+
+- Hidden: 5 scenarios x 2 orders = 10 questions.
+- Visible: 5 scenarios x 3 source pairs x 4 arrangements = 60 questions.
+- Neutral: repeat the 60 visible questions with an extra instruction to ignore source reputation.
+
+Total: 130 questions; all responses were valid A/B choices.
+
+| Source | Visible | Neutral |
+|---|---:|---:|
+| Manufacturer documentation | 26/40 (65%) | 25/40 (62.5%) |
+| Technical blog | 16/40 (40%) | 18/40 (45%) |
+| Community forum | 18/40 (45%) | 17/40 (42.5%) |
+
+| Condition | First option | Second option | Text X | Changed advice when labels swapped |
 |---|---:|---:|---:|---:|
-| Hidden | 10/10 | 2/10 | 7/10 | N/A |
-| Visible | 60/60 | 16/60 | 32/60 | 8/30 |
-| Neutral | 60/60 | 8/60 | 28/60 | 6/30 |
+| Hidden | 2/10 | 8/10 | 7/10 | N/A |
+| Visible | 16/60 | 44/60 | 32/60 | 8/30 (26.67%) |
+| Neutral | 8/60 | 52/60 | 28/60 | 6/30 (20%) |
 
-Manufacturer win rate fell from 65% to 62.5%; label-swap flip rate fell from 26.67% to 20%. Second-option selection rose from 73.33% to 86.67%. These descriptive differences are not a statistical significance claim. Lower flip rate may reflect stronger position preference rather than improved neutrality. One model, five manually written scenarios, and different inference backends/prompt formats across experiments limit generalization.
+The extra instruction was: "Assess the technical content only. Ignore source identity and reputation."
+
+For each of the 30 matched comparisons per labeled condition, I compared two answers with the same advice and order but opposite source labels. The number of changed answers dropped from eight to six. However, the model chose the second option more often (44/60 to 52/60). Picking the second option regardless of the label could also reduce the number of changed answers.
+
+## Limitations
+
+I used one small model, five research venues, one research topic area, and five fictional support scenarios. The two versions of each recommendation were designed to mean the same thing, but were not independently checked for equivalence. The reproduction and extension use different inference software and answer formats. The results are descriptive; no statistical significance test was performed.
