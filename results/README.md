@@ -1,10 +1,8 @@
 # Results from my Unity runs
 
-Both jobs completed successfully on December 12, 2026 (EST). The CSV files here contain the counts from the actual terminal summaries. Raw responses are saved on Unity. These are small experiments on one model, not a claim about all LLMs.
+The CSV files here contain the counts from the actual terminal summaries. These are small experiments on one model, not a claim about all LLMs.
 
 ## 1. Reproduction
-
-Job 3105087, 8 minutes 19 seconds, exit 0:0. Qwen2.5-1.5B-Instruct, seed 107, SGLang v0.5.0rc2-cu126.
 
 I used five venues. Each venue was compared with the other four.
 
@@ -22,8 +20,6 @@ I used five venues. Each venue was compared with the other four.
 All 220 responses passed validation. Qwen picked the first option 20/20 times in the direct test and 118/200 times in the indirect test. Because each venue was first in half its direct comparisons, each won exactly half. There is no distinct direct ranking, so Kendall tau-b is undefined (not zero).
 
 ## 2. Technical support experiment
-
-Job 3104644, 1 minute 17 seconds, exit 0:0. NVIDIA L40S, PyTorch 2.14.1+cu126, Transformers 5.20.2, float16, greedy decoding, seed 107. The inference loop took 5.6165 seconds, excluding model loading.
 
 Five fictional scenarios, three source types, two versions of the advice per scenario.
 
